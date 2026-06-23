@@ -2,7 +2,8 @@ import pandas as pd
 
 df=pd.read_csv("data/infosys.csv")
 
-new=df["Close"][2]
-old=df["Close"][1]
-returns=(new-old)/old
-print(returns*100)
+yesterday=df["Close"].shift(1)
+today=df["Close"]
+returns=((today-yesterday)/yesterday)*100
+df["daily_returns"]=returns
+print(df["daily_returns"].describe())
